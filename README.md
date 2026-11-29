@@ -38,10 +38,16 @@ its item names and value maps. It doesn't filter or reinterpret your data.
 
 ## Installation
 
+[![Open your Home Assistant instance and open this repository in HACS.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=nkcx&repository=ha-zabbix&category=integration)
+
+Or by hand:
+
 1. In HACS, open the menu → **Custom repositories**, add
    `https://github.com/nkcx/ha-zabbix` with type **Integration**.
 2. Install **Zabbix** and restart Home Assistant.
-3. Go to **Settings → Devices & services → Add integration → Zabbix**.
+3. Go to **Settings → Devices & services → Add integration → Zabbix**, or use this button:
+
+   [![Open your Home Assistant instance and start setting up Zabbix.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=zabbix)
 
 ## Configuration
 
