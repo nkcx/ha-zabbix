@@ -63,7 +63,7 @@ from .const import (
     ItemMode,
     ProblemEventType,
 )
-from .devices import service_device_info
+from .devices import device_info_fields, service_device_info
 from .publisher import ZabbixPublisher
 from .unique_ids import (
     host_device_identifier,
@@ -253,10 +253,12 @@ class ZabbixCoordinator(DataUpdateCoordinator[ZabbixData]):
             dr.async_get(self.hass)
             .async_get_or_create(
                 config_entry_id=self.config_entry.entry_id,
-                **service_device_info(
-                    self.config_entry.entry_id,
-                    self.client.frontend_url,
-                    self.version,
+                **device_info_fields(
+                    service_device_info(
+                        self.config_entry.entry_id,
+                        self.client.frontend_url,
+                        self.version,
+                    )
                 ),
             )
             .id
