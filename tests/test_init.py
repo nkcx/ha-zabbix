@@ -4,6 +4,7 @@ from homeassistant.config_entries import SOURCE_REAUTH, ConfigEntryState
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import device_registry as dr, issue_registry as ir
 from homeassistant.setup import async_setup_component
+import pytest
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
 from custom_components.zabbix import async_remove_config_entry_device
@@ -115,3 +116,11 @@ async def test_remove_config_entry_device(
         config_entry_id=entry_id, identifiers={(DOMAIN, f"{entry_id}_424242")}
     )
     assert await async_remove_config_entry_device(hass, init_integration, stale)
+
+
+async def test_setup_does_not_use_device_info_as_a_mapping(
+    init_integration: MockConfigEntry, caplog: pytest.LogCaptureFixture
+) -> None:
+    """Home Assistant deprecates dict-style access to DeviceInfo (removed in 2027.12)."""
+    assert init_integration.state is ConfigEntryState.LOADED
+    assert "DeviceInfo" not in caplog.text
